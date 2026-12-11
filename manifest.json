@@ -27,21 +27,21 @@
   ],
   "screenshots": [
     {
-      "src": "/hb-electricien/home.png",
+      "src": "/hb-electricien/home.PNG",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Page d'accueil"
     },
     {
-      "src": "/hb-electricien/devis.png",
+      "src": "/hb-electricien/devis.PNG",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Devis électrique"
     },
     {
-      "src": "/hb-electricien/presence.png",
+      "src": "/hb-electricien/presence.PNG",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
