@@ -130,6 +130,17 @@ table.t tr:nth-child(even) td{background:rgba(31,95,191,.07)}
 window.HB_CONFIG={url:"https://bdfczpdjuqipmnyjlbla.supabase.co",key:"sb_publishable_JJAvzS4gbm_txwTxMZOpvg_Y6F9Z3E1"};
 </script>
 </head>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/hb-electricien/sw.js",
+      { scope: "/hb-electricien/" }
+    );
+  });
+}
+</script>
+
 <body>
 <main id="app"></main>
 <script>
