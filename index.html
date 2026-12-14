@@ -133,7 +133,7 @@ table.gr th,table.gr td{padding:6px 4px;text-align:center;font-size:12px;white-s
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* === إعدادات Supabase: ضع هنا رابط المشروع والمفتاح العام (anon public) فقط === */
-window.HB_CONFIG={url:"https://YOUR-PROJECT-ID.supabase.co",key:"YOUR-ANON-PUBLIC-KEY"};
+window.HB_CONFIG={url:"https://bdfczpdjuqipmnyjlbla.supabase.co",key:"sb_publishable_JJAvzS4gbm_txwTxMZOpvg_Y6F9Z3E1"};
 </script>
 </head>
 <body>
@@ -248,7 +248,7 @@ function vSet(){
  '<label>نوع السعر المعتمد<select data-s="mode">'+Object.keys(MODES).map(function(k){return '<option value="'+k+'"'+(s.mode==k?" selected":"")+'>'+MODES[k]+'</option>'}).join("")+'</select></label>'+
  '<div class="g2"><label>العملة<input data-s="cur" value="'+esc(s.cur)+'"></label><label>أجرة المواصلات<input data-s="ship" type="number" inputmode="decimal" min="0" value="'+s.ship+'"></label>'+
  '<label>هامش الربح %<input data-s="margin" type="number" inputmode="decimal" min="0" value="'+s.margin+'"></label><label>الضريبة %<input data-s="vat" type="number" inputmode="decimal" min="0" value="'+s.vat+'"></label></div></div>'+
- '<div class="card"><h2>الحساب والمزامنة</h2><p id="accst"><b>'+esc(accText())+'</b></p><p class="mute" id="syncst2">'+syncText()+'</p><p class="mute">تُحفظ بياناتك تلقائياً في حسابك على Supabase وتظهر على أي جهاز تسجّل منه بنفس الحساب. لتعديل الأعمال والأسعار افتح Catalogue des travaux.</p><button class="btn alt full" data-act="syncnow">مزامنة الآن</button>'+(USER?'<button class="btn alt full" data-act="logout" style="margin-top:10px">تسجيل الخروج</button>':'')+'</div>'+
+ '<div class="card"><h2>الحساب والمزامنة</h2><p id="accst"><b>'+esc(accText())+'</b></p><p class="mute" id="syncst2">'+syncText()+'</p><p class="mute">تُحفظ بياناتك تلقائياً في حسابك على Supabase وتظهر على أي جهاز تسجّل منه بنفس الحساب. لتعديل الأعمال والأسعار افتح Catalogue des travaux.</p><button class="btn full" data-act="accountlogin" style="margin-bottom:10px">تسجيل الدخول / إنشاء حساب</button><button class="btn alt full" data-act="syncnow">مزامنة الآن</button>'+(USER?'<button class="btn alt full" data-act="logout" style="margin-top:10px">تسجيل الخروج</button>':'')+'</div>'+
  '<div class="card"><h2>النسخ الاحتياطي</h2><div class="acts" style="margin-top:0"><button class="btn" data-act="bkshare">إرسال بالبريد أو Google Drive</button><button class="btn alt" data-act="bkdl">تنزيل نسخة</button><button class="btn alt" data-act="bkpick">استرجاع من ملف</button></div><p class="mute">'+bkText()+'</p>'+abkHtml()+'<p class="mute">زر الإرسال يفتح قائمة المشاركة في هاتفك: اختر Gmail أو أي بريد أو Google Drive. للاسترجاع اضغط «استرجاع من ملف» واختر الملف من Drive أو من بريدك بعد تنزيله.</p><input type="file" id="bk_file" accept=".json,application/json" style="display:none">'+rb+'<h2 style="margin-top:16px">التصدير</h2><div class="acts" style="margin-top:0"><button class="btn alt" data-act="xls">تصدير Excel</button></div><p class="mute">ملف PDF: من شاشة عرض السعر ومن تبويب التقرير في الحضور.</p></div>';
 }
 var V={login:vLogin,boot:vBoot,att:vAtt,pj:vPj,pjd:vPjd,wk:vWk,wkd:vWkd,home:vHome,new:vNew,pts:vPts,res:vRes,list:vList,cat:vCat,set:vSet};
@@ -332,6 +332,7 @@ document.addEventListener("click",function(e){
  if(a=="addout"){var ao=nm($("o_a").value);if(!ao)return $("o_a").focus();var wp=ATT.core().people.filter(function(x){return x.id==S.wkid})[0];S.pay.out.push({id:"o"+nid(),w:S.wkid,n:wp?wp.name:"",d:$("o_d").value||ld(),a:ao,s:$("o_n").value.trim()});savePay();render(1);toast("تم تسجيل الدفعة")}
  if(a=="pjpdf")stmtPdf("pj",b);
  if(a=="wkpdf")stmtPdf("wk",b);
+ if(a=="accountlogin"){S.v="login";render();return}
  if(a=="glogin")gLogin();
  if(a=="elogin")eLogin();
  if(a=="logout")logout();
@@ -649,7 +650,7 @@ async function gLogin(){
 }
 async function eLogin(){
  var em=(($("lg_em")||{}).value||"").trim();if(!em||!sb)return;
- var r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+ var r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
  lgMsg(r.error?"تعذّر الإرسال: "+r.error.message:"أُرسل رابط الدخول إلى بريدك. افتحه من هذا الهاتف.");
 }
 async function logout(){
