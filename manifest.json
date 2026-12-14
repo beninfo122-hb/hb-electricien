@@ -13,14 +13,14 @@
   "theme_color": "#123B70",
   "icons": [
     {
-      "src": "/hb-electricien/icon-192.png",
-      "sizes": "192x192",
+      "src": "/hb-electricien/icon-13.png",
+      "sizes": "1312x1199",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/hb-electricien/icon-512.png",
-      "sizes": "512x512",
+      "src": "/hb-electricien/icon-13.png",
+      "sizes": "1312x1199",
       "type": "image/png",
       "purpose": "any"
     }
